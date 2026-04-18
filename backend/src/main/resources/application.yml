@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: booking-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/lab_booking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: 111111
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  sql:
+    init:
+      mode: never
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+app:
+  upload:
+    dir: "./uploads"
+  jwt:
+    secret: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    access-expire-ms: 7200000
+    refresh-expire-ms: 604800000
+  checkin:
+    link-prefix: "http://10.18.166.228:8080/api/checkin/qr/"
+    record-view-prefix: "http://10.18.166.228:8080/api/checkin/record/view/"
+  cors:
+    allowed-origin-patterns: "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,http://localhost:3000,http://127.0.0.1:3000"
